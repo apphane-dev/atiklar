@@ -1,12 +1,14 @@
 # Atıklar
 
-[Atıklar](https://apphane.dev/atiklar/) lists interactive experiments. Each folder in `public/` serves one demo at `/<slug>/`.
+[Atıklar](https://apphane.dev/atiklar/) lists interactive experiments. Each project has a folder in `public/`. Each experiment has a stable address within its project.
 
 ## Add a demo
 
-Put the entry point at `public/<slug>/index.html`. Use relative URLs for assets. Include licenses for bundled fonts and media. Keep build tools and source files that visitors do not need outside `public/`.
+Choose a short name for the concept, such as `tape-recorder` for ses. Use lowercase letters, digits and hyphens. Keep the path when the title changes.
 
-Run `python3 -m http.server 8000 --directory public` and open [The other Apphane](http://localhost:8000/the-other-apphane/) to try the first demo.
+Put the page at `public/<project>/<concept>/index.html`. Use relative URLs for assets. For a film, put `film.mp4` and a 16:9 `poster.jpg` beside the page. Include licenses for bundled fonts and media. Keep build tools outside `public/`.
+
+Run `python3 -m http.server 8000 --directory public` and open [The other Apphane](http://localhost:8000/apphane/bosphorus/) to try the first demo.
 
 ## Publish
 
@@ -16,9 +18,9 @@ Commit the demo to `main`. Run [Deploy](https://github.com/apphane-dev/atiklar/a
 gh workflow run deploy.yml --repo apphane-dev/atiklar --ref main
 ```
 
-Check the published page at `https://atiklar.apphane.dev/<slug>/`.
+Check the published page at `https://atiklar.apphane.dev/<project>/<concept>/`.
 
-Add the demo URL to `src/data/atiklar.ts` in [merkez](https://github.com/apphane-dev/merkez). The page embeds the demo in a sandbox. Scripts can run. Links with `target="_top"` can navigate the tab when the visitor activates them.
+Add the path and display mode to `src/data/atiklar.ts` in [merkez](https://github.com/apphane-dev/merkez). The page embeds the demo in a sandbox. Scripts can run. Links with `target="_top"` can navigate the tab when the visitor activates them.
 
 For a responsive frame, send the content height in CSS pixels whenever the layout changes. Measure the content independently of the frame height.
 
