@@ -10,7 +10,13 @@ Run `python3 -m http.server 8000 --directory public` and open [The other Apphane
 
 ## Publish
 
-Run `npx wrangler@4 pages deploy public --branch main` from the repository root. This publishes all entries together. Use a draft branch name for a preview.
+Commit the demo to `main`. Run [Deploy](https://github.com/apphane-dev/atiklar/actions/workflows/deploy.yml) on `main` to publish all entries together. The workflow uses the organization’s deployment token and the repository’s account ID.
+
+```sh
+gh workflow run deploy.yml --repo apphane-dev/atiklar --ref main
+```
+
+Check the published page at `https://atiklar.apphane.dev/<slug>/`.
 
 Add the demo URL to `src/data/atiklar.ts` in [merkez](https://github.com/apphane-dev/merkez). The page embeds the demo in a sandbox. Scripts can run. Links with `target="_top"` can navigate the tab when the visitor activates them.
 
