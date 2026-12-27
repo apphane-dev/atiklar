@@ -3,5 +3,5 @@
   Referrer-Policy: no-referrer
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
-/the-other-apphane/fonts/*
+/apphane/bosphorus/fonts/*
   Access-Control-Allow-Origin: *
