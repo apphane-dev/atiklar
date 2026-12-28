@@ -1,13 +1,13 @@
 import * as T from 'three'
-import { bedroom, workshop } from './rooms'
-import { software } from './software'
+
 import { glow, group, shadow, student } from './models'
+import { bedroom, workshop } from './rooms'
 import {
+  cup,
   type Game,
   joins,
-  paths,
-  cup,
   moon,
+  paths,
   type Point,
   reachable,
   seam,
@@ -17,9 +17,10 @@ import {
   channels,
   home,
   schoolbooks,
-  teacup,
   sleepingMoon,
+  teacup,
 } from './school'
+import { software } from './software'
 
 const v = (p: Point) => new T.Vector3(...p)
 const up = new T.Vector3(0, 1, 0)

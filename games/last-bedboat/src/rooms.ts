@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { handPositions } from './rules'
+
 import {
   bake,
   ball,
@@ -20,6 +20,7 @@ import {
   student,
   wood,
 } from './models'
+import { handPositions } from './rules'
 
 function shell(root: T.Group, wall: number) {
   const g = group(root)

@@ -1,4 +1,5 @@
-import * as T from 'three'
+import type * as T from 'three'
+
 import {
   bake,
   ball,
