@@ -10,6 +10,23 @@ Put the page at `public/<project>/<concept>/index.html`. Use relative URLs for a
 
 Run `python3 -m http.server 8000 --directory public` and open [The other Apphane](http://localhost:8000/apphane/bosphorus/) to try the first demo.
 
+## Games
+
+Each folder in [games](games) contains the source, tests and a cover image for one game. Lanternturn also imports the puzzle rules and artwork from Lanternfold.
+
+Use Node.js 24. From the repository root, run
+
+```sh
+cd games
+npm ci
+npm test
+npm run stage
+```
+
+The deploy job runs the same commands. It publishes the builds at `/games/<folder>/`. To work on one game, run `npm run dev -w winkwater` from `games/`. Use the folder name as the workspace name.
+
+For a new game, add a workspace with a relative asset path, a build that writes to `dist/`, and an 800 × 540 screenshot at `public/poster.webp`. Include the license notices for any bundled libraries and assets. Run `npm install` in `games/` and commit the lockfile with the source.
+
 ## Publish
 
 Commit the demo to `main`. Run [Deploy](https://github.com/apphane-dev/atiklar/actions/workflows/deploy.yml) on `main` to publish all entries together. The workflow uses the organization’s deployment token and the repository’s account ID.
