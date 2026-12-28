@@ -1,19 +1,21 @@
 import './style.css'
+
 import { action, atom, effect, wrap } from '@reatom/core'
+
+import { paintSky } from './landscape'
+import { renderer } from './render'
 import {
   act,
   aligned,
   canBrew,
+  type Game,
   hint,
   joins,
+  type Move,
   reachable,
   seam,
   start,
-  type Move,
-  type Game,
 } from './rules'
-import { paintSky } from './landscape'
-import { renderer } from './render'
 const el = (id: string) => document.getElementById(id)!
 const button = (id: string) => el(id) as HTMLButtonElement
 const canvas = el('world') as HTMLCanvasElement

@@ -28,10 +28,10 @@ export default defineConfig({
           }
         }
         const license = [
-          '../LICENSE.md',
-          new URL('../LICENSE', import.meta.resolve('three')).href,
-          import.meta.resolve('@fontsource/nunito-sans/LICENSE'),
-          import.meta.resolve('@fontsource/cormorant-garamond/LICENSE'),
+          '../../LICENSE.md',
+          './node_modules/three/LICENSE',
+          './node_modules/@fontsource/nunito-sans/LICENSE',
+          './node_modules/@fontsource/cormorant-garamond/LICENSE',
         ]
           .map((path) => readFileSync(new URL(path, import.meta.url), 'utf8'))
           .join('\n')

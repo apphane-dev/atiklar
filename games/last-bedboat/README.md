@@ -22,23 +22,23 @@ allow passage, even when they are far apart in space. One piece of thread
 can hold a single join after the camera turns. An unfinished voyage returns
 the bed to the dock with the stitch intact.
 
-## Run from the games folder
+## Run from the workspace root
 
 ```sh
-npm ci
-npm run -w last-bedboat dev
+pnpm install
+pnpm --filter moonfold dev
 ```
 
-The build produces a self-contained `last-bedboat/dist/index.html`.
+The build produces a self-contained `examples/moonfold/dist/index.html`.
 Open it in a browser to play offline. The game uses WebGL 2 when available.
 The software renderer uses the same geometry and camera, with simpler
 lighting and water effects.
 
 ```sh
-npm run -w last-bedboat build
-npm run -w last-bedboat test
-npx playwright install chromium
-npm run -w last-bedboat test:play
+pnpm --filter moonfold build
+pnpm --filter moonfold test
+pnpm --filter moonfold exec playwright install chromium
+pnpm --filter moonfold test:play
 ```
 
 The rule tests check projection, clock mechanics, both solutions and
