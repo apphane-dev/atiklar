@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c1035" />
+    <title>Moonfold · A little wizard’s way home</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas
+      aria-label="A wizard stands between two paths. Walk on the upper path. The lake shows the other path."
+    ></canvas>
+    <header>
+      <div id="brand">
+        <span data-icon="moon"></span>
+        <div>
+          <h1>Moonfold</h1>
+          <div id="chapter"></div>
+        </div>
+      </div>
+      <nav>
+        <span id="stars"
+          ><span data-icon="star"></span><span id="count"></span
+        ></span>
+        <button id="sound" data-icon="sound"></button>
+        <button id="restart" data-icon="restart"></button>
+        <button id="hint" data-icon="hint"></button>
+        <button id="menu" data-icon="menu"></button>
+      </nav>
+    </header>
+    <footer>
+      <div id="message" aria-live="polite"></div>
+      <div id="controls">
+        <button id="left" data-icon="left"></button>
+        <button id="right" data-icon="right"></button>
+        <button id="fold">
+          <span data-icon="fold"></span><span data-label></span><kbd></kbd>
+        </button>
+        <button id="size">
+          <span data-icon="potion"></span><span data-label></span><kbd></kbd>
+        </button>
+        <button id="portal">
+          <span data-icon="portal"></span><span data-label></span><kbd></kbd>
+        </button>
+      </div>
+    </footer>
+    <dialog id="chapters">
+      <h2>Chapters</h2>
+      <div id="list"></div>
+      <button id="resume">Back to the lake</button>
+    </dialog>
+    <dialog id="finish">
+      <span data-icon="star"></span>
+      <h2 id="ending"></h2>
+      <p id="story"></p>
+      <button id="next"></button>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

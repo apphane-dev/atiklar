@@ -1,0 +1,12 @@
+{
+  "name": "atiklar-games",
+  "private": true,
+  "workspaces": [
+    "*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspaces",
+    "stage": "npm run build && node stage.mjs"
+  }
+}
