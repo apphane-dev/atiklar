@@ -48,3 +48,9 @@ if (parent !== window) {
   }).observe(document.body);
 }
 ```
+
+## Бюро находок на Босфоре
+
+The deploy job installs the Turkish game at `/games/lokumoynu/`. The two language games together exceed the file limit for a single Pages project. The archive hosts this game and the main site hosts Wortlinge.
+
+For an update, attach a tarball of the production files to a new release. Put `index.html` at the root of the tarball. Include the voice files, credits and license notices. Keep the source in the private repository. Update the download URL and SHA-256 in `.github/workflows/deploy.yml`.

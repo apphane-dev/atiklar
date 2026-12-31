@@ -24,6 +24,12 @@ jobs:
           npm ci
           npm test
           npm run stage
+      - name: Install Бюро находок на Босфоре
+        run: |
+          curl -fsSL --retry 3 https://github.com/apphane-dev/atiklar/releases/download/learning-games-1/lokumoynu.tar.gz -o lokumoynu.tar.gz
+          echo "83ea00c6e376183f7f39f79cd2dde07ae43a86c323ea7a84417c77d74bd17e69  lokumoynu.tar.gz" | sha256sum -c -
+          mkdir public/games/lokumoynu
+          tar -xzf lokumoynu.tar.gz -C public/games/lokumoynu
       - name: Publish the archive
         run: npx --yes wrangler@4.152.0 pages deploy public --project-name atiklar --branch main
         env:
